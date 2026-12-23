@@ -17,6 +17,7 @@ import java.util.List;
 public class MemberService {
     private final MemberRepository memberRepository;
 
+    //DTO변환
     private MemberResponse mapToMemberResponse(Member member){
         return MemberResponse.builder()
                 .id(member.getId())
@@ -25,6 +26,7 @@ public class MemberService {
                 .age(member.getAge()).build();
     }
 
+    //회원 생성
     public MemberResponse create(MemberRequest memberRequest) {
         Member member = Member.builder()
                 .name(memberRequest.getName())
@@ -36,6 +38,7 @@ public class MemberService {
         return mapToMemberResponse(member);
     }
 
+    //회원 전체 조회
     public List<MemberResponse> findAll() {
         return memberRepository
                 .findAll()
@@ -43,11 +46,14 @@ public class MemberService {
                 .map(this::mapToMemberResponse)
                 .toList();
     }
+
+    //회원 ID로 조회
     public MemberResponse findById(Long id){
         Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
         return mapToMemberResponse(member);
     }
 
+    //회원 정보 수정
     public MemberResponse update(Long id, MemberRequest memberRequest){
         Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
         //password, enabled 필드를 유지해야함 나머지만 업데이트
@@ -58,6 +64,7 @@ public class MemberService {
         return mapToMemberResponse(member);
     }
 
+    //회원 정보 수정(Patch방식)
     public MemberResponse patch(Long id, MemberRequest memberRequest){
         Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
 
@@ -73,6 +80,7 @@ public class MemberService {
         return mapToMemberResponse(member);
     }
 
+    //회원 삭제
     public void deleteById(Long id){
         Member member = memberRepository.findById(id).orElseThrow(NotFoundException::new);
         memberRepository.delete(member);
